@@ -241,7 +241,7 @@ export async function addIssue(formData) {
     } catch (err) {
         return {
             ok: false,
-            message: 'خطا در ثبت عضو. لطفاً دوباره تلاش کنید!',
+            message: 'خطا در ثبت جلد. لطفاً دوباره تلاش کنید!',
         };
     }
 }
