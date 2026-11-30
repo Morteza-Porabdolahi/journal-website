@@ -12,6 +12,43 @@ import { toPersianDigits } from '@/src/lib/digits';
 const BUCKET = 'journal-media';
 const PUBLIC_PREFIX = `/storage/v1/object/public/${BUCKET}/`;
 
+export async function createSignedUploadAction({ folder, fileName }) {
+    await requireAdmin();
+
+    const ext =
+        fileName
+            .split('.')
+            .pop()
+            ?.toLowerCase()
+            .replace(/[^a-z0-9]/g, '') || 'bin';
+    const path = `${folder}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase.storage
+        .from(BUCKET)
+        .createSignedUploadUrl(path);
+
+    if (error) {
+        return { ok: false, message: 'خطا در آماده‌سازی آپلود فایل!' };
+    }
+
+    const { data: publicData } = supabase.storage
+        .from(BUCKET)
+        .getPublicUrl(path);
+
+    return {
+        ok: true,
+        path: data.path,
+        token: data.token,
+        publicUrl: publicData.publicUrl,
+    };
+}
+
+export async function cleanupUploadedFilesAction(urls) {
+    await requireAdmin();
+    await deleteFromStorage(urls);
+}
+
 async function deleteFromStorage(urls) {
     const list = Array.isArray(urls) ? urls : [urls];
 
@@ -33,26 +70,8 @@ async function deleteFromStorage(urls) {
     }
 }
 
-async function uploadToStorage(file, folder) {
-    if (!file || typeof file === 'string' || file.size === 0) return '';
-
-    const supabase = await createSupabaseServerClient();
-    const ext = file.name.split('.').pop();
-    const filePath = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-
-    const { error } = await supabase.storage
-        .from('journal-media')
-        .upload(filePath, file, { contentType: file.type, upsert: false });
-
-    if (error) throw new Error(`Upload failed: ${error.message}`);
-
-    const { data } = supabase.storage
-        .from('journal-media')
-        .getPublicUrl(filePath);
-    return data.publicUrl;
-}
-
 // --- Auth ---
+
 export async function logoutAction() {
     const supabase = await createSupabaseServerClient();
     await supabase.auth.signOut();
@@ -72,18 +91,11 @@ export async function addMember(formData) {
             return { ok: false, message: 'نام و سمت عضو الزامی است!' };
         }
 
-        const uploadedPhoto = await uploadToStorage(
-            formData.get('photoFile'),
-            'members'
-        );
-        const photo =
-            uploadedPhoto || formData.get('photoUrl')?.toString().trim() || '';
-
         await db.insert(members).values({
             name,
             role,
             bio: formData.get('bio')?.toString().trim() || '',
-            photo,
+            photo: formData.get('photoUrl')?.toString().trim() || '',
             tg: formData.get('tg')?.toString().trim() || '',
             ig: formData.get('ig')?.toString().trim() || '',
             mail: formData.get('mail')?.toString().trim() || '',
@@ -127,8 +139,6 @@ export async function deleteMember(formData) {
 export async function updateMember(formData) {
     await requireAdmin();
 
-    let uploadedPhoto = null;
-
     try {
         const id = Number(formData.get('id'));
         const name = formData.get('name')?.toString().trim();
@@ -148,20 +158,9 @@ export async function updateMember(formData) {
         }
 
         const removePhoto = formData.get('removePhoto') === 'on';
-        const photoFile = formData.get('photoFile');
-        const hasNewFile = photoFile instanceof File && photoFile.size > 0;
-        const photoUrlInput = formData.get('photoUrl')?.toString().trim() || '';
-
-        let nextPhoto = existing.photo || '';
-
-        if (hasNewFile) {
-            uploadedPhoto = await uploadToStorage(photoFile, 'members');
-            nextPhoto = uploadedPhoto;
-        } else if (removePhoto) {
-            nextPhoto = '';
-        } else if (photoUrlInput !== nextPhoto) {
-            nextPhoto = photoUrlInput;
-        }
+        const nextPhoto = removePhoto
+            ? ''
+            : formData.get('photoUrl')?.toString().trim() || '';
 
         await db
             .update(members)
@@ -185,10 +184,6 @@ export async function updateMember(formData) {
         revalidatePath('/');
         return { ok: true, message: 'اطلاعات عضو با موفقیت بروزرسانی شد.' };
     } catch (err) {
-        // If DB update failed after uploading a new file, remove the orphan
-        if (uploadedPhoto) {
-            await deleteFromStorage(uploadedPhoto);
-        }
         return { ok: false, message: 'خطا در بروزرسانی اطلاعات عضو!' };
     }
 }
@@ -198,20 +193,9 @@ export async function addIssue(formData) {
     await requireAdmin();
 
     try {
-        const uploadedCover = await uploadToStorage(
-            formData.get('coverFile'),
-            'issues/covers'
-        );
-        const uploadedPdf = await uploadToStorage(
-            formData.get('pdfFile'),
-            'issues/pdfs'
-        );
-
         const title = formData.get('title')?.toString().trim();
-        const cover =
-            uploadedCover || formData.get('coverUrl')?.toString().trim() || '';
-        const file =
-            uploadedPdf || formData.get('pdfUrl')?.toString().trim() || '';
+        const cover = formData.get('coverUrl')?.toString().trim() || '';
+        const file = formData.get('pdfUrl')?.toString().trim() || '';
 
         if (!title || !cover || !file) {
             return {
@@ -266,14 +250,17 @@ export async function deleteIssue(formData) {
 export async function updateIssue(formData) {
     await requireAdmin();
 
-    const uploadedFiles = [];
-
     try {
         const id = Number(formData.get('id'));
         const title = formData.get('title')?.toString().trim();
+        const nextCover = formData.get('coverUrl')?.toString().trim() || '';
+        const nextFile = formData.get('fileUrl')?.toString().trim() || '';
 
-        if (!title) {
-            return { ok: false, message: 'عنوان شماره نشریه الزامی است.' };
+        if (!title || !nextCover || !nextFile) {
+            return {
+                ok: false,
+                message: 'عنوان، تصویر جلد و فایل PDF الزامی هستند.',
+            };
         }
 
         const [existing] = await db
@@ -283,40 +270,6 @@ export async function updateIssue(formData) {
 
         if (!existing) {
             return { ok: false, message: 'شماره مورد نظر پیدا نشد.' };
-        }
-
-        const coverFile = formData.get('coverFile');
-        const coverUrlInput = formData.get('coverUrl')?.toString().trim() || '';
-        const pdfFile = formData.get('pdfFile');
-        const fileUrlInput = formData.get('fileUrl')?.toString().trim() || '';
-
-        let nextCover = existing.cover;
-
-        if (coverFile instanceof File && coverFile.size > 0) {
-            const uploadedCover = await uploadToStorage(coverFile, 'issues');
-
-            uploadedFiles.push(uploadedCover);
-            nextCover = uploadedCover;
-        } else if (coverUrlInput && coverUrlInput !== existing.cover) {
-            nextCover = coverUrlInput;
-        }
-
-        let nextFile = existing.file;
-
-        if (pdfFile instanceof File && pdfFile.size > 0) {
-            const uploadedPdf = await uploadToStorage(pdfFile, 'issues');
-
-            uploadedFiles.push(uploadedPdf);
-            nextFile = uploadedPdf;
-        } else if (fileUrlInput && fileUrlInput !== existing.file) {
-            nextFile = fileUrlInput;
-        }
-
-        if (!nextCover || !nextFile) {
-            return {
-                ok: false,
-                message: 'تصویر جلد و فایل PDF هر دو الزامی هستند!',
-            };
         }
 
         await db
@@ -345,9 +298,6 @@ export async function updateIssue(formData) {
         revalidatePath('/');
         return { ok: true, message: 'شماره نشریه با موفقیت بروزرسانی شد.' };
     } catch (err) {
-        if (uploadedFiles.length > 0) {
-            await deleteFromStorage(uploadedFiles);
-        }
         return { ok: false, message: 'خطا در بروزرسانی شماره نشریه!' };
     }
 }
@@ -357,15 +307,6 @@ export async function addNews(formData) {
     await requireAdmin();
 
     try {
-        const uploadedImg = await uploadToStorage(
-            formData.get('imgFile'),
-            'news'
-        );
-        const img =
-            uploadedImg ||
-            formData.get('imgUrl')?.toString().trim() ||
-            '/images/hero.jpg';
-
         const day = toPersianDigits(formData.get('day')?.toString().trim());
         const month = formData.get('month')?.toString().trim();
         const title = formData.get('title')?.toString().trim();
@@ -387,7 +328,7 @@ export async function addNews(formData) {
             place:
                 formData.get('place')?.toString().trim() ||
                 'دانشکده مهندسی شیمی و نفت',
-            img,
+            img: formData.get('imgUrl')?.toString().trim() || '',
             href: formData.get('href')?.toString().trim() || '#',
         });
 
@@ -481,8 +422,6 @@ export async function updateNextEvent(formData) {
 export async function updateNews(formData) {
     await requireAdmin();
 
-    let uploadedImg = null;
-
     try {
         const id = Number(formData.get('id'));
         const cat = formData.get('cat')?.toString().trim() || 'خبر';
@@ -508,20 +447,9 @@ export async function updateNews(formData) {
         }
 
         const removeImg = formData.get('removeImg') === 'on';
-        const imgFile = formData.get('imgFile');
-        const hasNewFile = imgFile instanceof File && imgFile.size > 0;
-        const imgUrlInput = formData.get('imgUrl')?.toString().trim() || '';
-
-        let nextImg = existing.img || '';
-
-        if (hasNewFile) {
-            uploadedImg = await uploadToStorage(imgFile, 'news');
-            nextImg = uploadedImg;
-        } else if (removeImg) {
-            nextImg = '';
-        } else if (imgUrlInput !== nextImg) {
-            nextImg = imgUrlInput;
-        }
+        const nextImg = removeImg
+            ? ''
+            : formData.get('imgUrl')?.toString().trim() || '';
 
         await db
             .update(news)
@@ -544,9 +472,6 @@ export async function updateNews(formData) {
         revalidatePath('/');
         return { ok: true, message: 'خبر با موفقیت بروزرسانی شد.' };
     } catch (err) {
-        if (uploadedImg) {
-            await deleteFromStorage(uploadedImg);
-        }
         return { ok: false, message: 'خطا در بروزرسانی خبر!' };
     }
 }
