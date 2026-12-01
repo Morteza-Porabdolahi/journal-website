@@ -3,6 +3,7 @@ import { addIssue, deleteIssue, updateIssue } from '../actions';
 import { DeleteForm, ActionForm, EditModal } from '../components/ActionForms';
 
 import styles from '../admin.module.css';
+import { FileInput } from '../components/FileInput';
 
 export default async function AdminIssuesPage() {
     const list = await getIssues();
@@ -24,15 +25,16 @@ export default async function AdminIssuesPage() {
                                 className={styles.input}
                             />
                         </label>
-                        <label className={styles.field}>
+                        <label className={styles.fieldFull}>
                             <span className={styles.label}>
                                 آپلود تصویر جلد
                             </span>
-                            <input
+                            <FileInput
                                 name="coverFile"
-                                type="file"
                                 accept="image/*"
-                                className={styles.input}
+                                required
+                                title="تصویر جلد نشریه را بکشید یا انتخاب کنید"
+                                hint="JPG، PNG یا WebP"
                             />
                         </label>
                         <label className={styles.field}>
@@ -45,13 +47,13 @@ export default async function AdminIssuesPage() {
                                 className={styles.input}
                             />
                         </label>
-                        <label className={styles.field}>
+                        <label className={styles.fieldFull}>
                             <span className={styles.label}>آپلود فایل PDF</span>
-                            <input
+                            <FileInput
                                 name="pdfFile"
-                                type="file"
-                                accept="application/pdf"
-                                className={styles.input}
+                                accept="application/pdf,.pdf"
+                                required
+                                title="فایل PDF شماره جدید را اینجا رها کنید"
                             />
                         </label>
                         <label className={styles.field}>
@@ -127,27 +129,26 @@ export default async function AdminIssuesPage() {
                                             />
                                         </label>
 
-                                        <label className={styles.field}>
+                                        <label className={styles.fieldFull}>
                                             <span className={styles.label}>
                                                 جایگزینی تصویر جلد (اختیاری)
                                             </span>
-                                            <input
+                                            <FileInput
                                                 name="coverFile"
-                                                type="file"
                                                 accept="image/*"
-                                                className={styles.input}
+                                                title="تصویر جلد نشریه را بکشید یا انتخاب کنید"
+                                                hint="JPG، PNG یا WebP"
                                             />
                                         </label>
 
-                                        <label className={styles.field}>
+                                        <label className={styles.fieldFull}>
                                             <span className={styles.label}>
                                                 جایگزینی فایل PDF (اختیاری)
                                             </span>
-                                            <input
+                                            <FileInput
                                                 name="pdfFile"
-                                                type="file"
-                                                accept="application/pdf"
-                                                className={styles.input}
+                                                accept="application/pdf,.pdf"
+                                                title="فایل PDF شماره جدید را اینجا رها کنید"
                                             />
                                         </label>
 

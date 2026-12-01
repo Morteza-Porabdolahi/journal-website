@@ -3,6 +3,7 @@ import { addNews, deleteNews, updateNextEvent, updateNews } from '../actions';
 import { ActionForm, DeleteForm, EditModal } from '../components/ActionForms';
 
 import styles from '../admin.module.css';
+import { FileInput } from '../components/FileInput';
 
 export default async function AdminNewsPage() {
     const [newsList, event] = await Promise.all([getNews(), getNextEvent()]);
@@ -169,15 +170,14 @@ export default async function AdminNewsPage() {
                                 className={styles.textarea}
                             />
                         </label>
-                        <label className={styles.field}>
+                        <label className={styles.fieldFull}>
                             <span className={styles.label}>
                                 آپلود تصویر خبر
                             </span>
-                            <input
+                            <FileInput
                                 name="imgFile"
-                                type="file"
                                 accept="image/*"
-                                className={styles.input}
+                                title="تصویر خبر جدید را انتخاب کنید"
                             />
                         </label>
                         <label className={styles.field}>
@@ -347,15 +347,15 @@ export default async function AdminNewsPage() {
                                             </select>
                                         </label>
 
-                                        <label className={styles.field}>
+                                        <label className={styles.fieldFull}>
                                             <span className={styles.label}>
                                                 آپلود تصویر جدید (اختیاری)
                                             </span>
-                                            <input
+                                            <FileInput
                                                 name="imgFile"
-                                                type="file"
                                                 accept="image/*"
-                                                className={styles.input}
+                                                title="تصویر خبر را انتخاب کنید"
+                                                hint="در صورت خالی بودن، تصویر فعلی حفظ می‌شود"
                                             />
                                         </label>
 

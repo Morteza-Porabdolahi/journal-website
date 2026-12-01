@@ -3,6 +3,7 @@ import { addMember, deleteMember, updateMember } from '../actions';
 import { ActionForm, DeleteForm, EditModal } from '../components/ActionForms';
 
 import styles from '../admin.module.css';
+import { FileInput } from '../components/FileInput';
 
 export default async function AdminMembersPage() {
     const list = await getMembers();
@@ -41,19 +42,19 @@ export default async function AdminMembersPage() {
                             <input
                                 name="sortOrder"
                                 type="number"
+                                min={1}
                                 defaultValue="0"
                                 className={styles.input}
                             />
                         </label>
-                        <label className={styles.field}>
+                        <label className={styles.fieldFull}>
                             <span className={styles.label}>
                                 آپلود عکس (اختیاری)
                             </span>
-                            <input
+                            <FileInput
                                 name="photoFile"
-                                type="file"
                                 accept="image/*"
-                                className={styles.input}
+                                title="تصویر پروفایل جدید را انتخاب کنید"
                             />
                         </label>
                         <label className={styles.field}>
@@ -193,15 +194,15 @@ export default async function AdminMembersPage() {
                                             />
                                         </label>
 
-                                        <label className={styles.field}>
+                                        <label className={styles.fieldFull}>
                                             <span className={styles.label}>
                                                 آپلود تصویر جدید (اختیاری)
                                             </span>
-                                            <input
+                                            <FileInput
                                                 name="photoFile"
-                                                type="file"
                                                 accept="image/*"
-                                                className={styles.input}
+                                                title="تصویر پروفایل جدید را انتخاب کنید"
+                                                hint="در صورت خالی بودن، تصویر فعلی حفظ می‌شود"
                                             />
                                         </label>
 
