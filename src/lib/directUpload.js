@@ -9,7 +9,7 @@ const CHUNK_SIZE = 6 * 1024 * 1024;
 
 const FILE_FIELD_MAP = {
     coverFile: { folder: 'issues', urlField: 'coverUrl', label: 'تصویر جلد' },
-    pdfFile: { folder: 'issues', urlField: 'fileUrl', label: 'فایل PDF' },
+    pdfFile: { folder: 'issues', urlField: 'pdfUrl', label: 'فایل PDF' },
     photoFile: {
         folder: 'members',
         urlField: 'photoUrl',
