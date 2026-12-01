@@ -14,7 +14,7 @@ export default async function Awards() {
         >
             <SectionHead
                 title="افتخارات و دستاوردها"
-                subtitle="مسیر رشد نشریه کیمیا"
+                subtitle="مسیر رشد نشریه پرانتل"
                 className={styles.sh}
             />
 

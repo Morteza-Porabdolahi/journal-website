@@ -44,7 +44,7 @@ export default async function AdminOverviewPage() {
                         نمای کلی
                     </h1>
                     <p className={styles.pageSubtitle}>
-                        وضعیت فعلی محتوای وب‌سایت نشریه کیمیا
+                        وضعیت فعلی محتوای وب‌سایت نشریه پرانتل
                     </p>
                 </div>
 

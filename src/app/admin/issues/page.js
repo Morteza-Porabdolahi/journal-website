@@ -20,7 +20,7 @@ export default async function AdminIssuesPage() {
                             <input
                                 name="title"
                                 required
-                                placeholder="شماره دوم نشریه کیمیا"
+                                placeholder="شماره دوم نشریه پرانتل"
                                 className={styles.input}
                             />
                         </label>
@@ -177,10 +177,7 @@ export default async function AdminIssuesPage() {
                                     </div>
                                 </EditModal>
 
-                                <DeleteForm
-                                    action={deleteIssue}
-                                    id={item.id}
-                                />
+                                <DeleteForm action={deleteIssue} id={item.id} />
                             </div>
                         </div>
                     ))}

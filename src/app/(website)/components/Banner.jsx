@@ -82,7 +82,7 @@ export default function Banner() {
                 </span>
 
                 <h1>
-                    <span className={styles.w}>کیمیا،</span>{' '}
+                    <span className={styles.w}>پرانتل،</span>{' '}
                     <span className={styles.g}>صدای دانشجویان</span>{' '}
                     <span className={styles.w}>مهندسی شیمی و نفت</span>
                 </h1>

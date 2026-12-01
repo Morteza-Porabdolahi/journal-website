@@ -105,7 +105,7 @@ export default function SubmitArticle() {
         <section id="submit" className={styles.submit} aria-label="ارسال مقاله">
             <SectionHead
                 title="ارسال مقاله"
-                subtitle="صدای شما در شماره بعدی کیمیا"
+                subtitle="صدای شما در شماره بعدی پرانتل"
                 className={styles.sh}
             />
 

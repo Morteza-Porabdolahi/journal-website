@@ -17,7 +17,7 @@ const vazir = Vazirmatn({
 });
 
 export const metadata = {
-    title: 'پنل مدیریت نشریه کیمیا',
+    title: 'پنل مدیریت نشریه پرانتل',
     robots: { index: false, follow: false },
 };
 
@@ -29,7 +29,7 @@ export default async function AdminLayout({ children }) {
             <body>
                 <div className={styles.shell}>
                     <aside className={styles.sidebar}>
-                        <div className={styles.brand}>پنل مدیریت کیمیا</div>
+                        <div className={styles.brand}>پنل مدیریت پرانتل</div>
                         <AdminNav />
 
                         <form
