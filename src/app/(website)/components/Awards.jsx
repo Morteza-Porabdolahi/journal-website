@@ -13,8 +13,7 @@ export default async function Awards() {
             aria-label="افتخارات و دستاوردها"
         >
             <SectionHead
-                title="افتخارات و دستاوردها"
-                subtitle="مسیر رشد نشریه پرانتل"
+                title="افـتخــارات و دســتاوردهـا"
                 className={styles.sh}
             />
 

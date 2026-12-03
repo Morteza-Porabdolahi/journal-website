@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import styles from './Download.module.css';
+import SectionHead from './SectionHead';
 
 import { getIssues } from '@/src/db/queries';
 
@@ -11,6 +12,7 @@ export default async function Download() {
             className={styles.download}
             aria-label="دانلود شماره‌ها"
         >
+
             <div className={styles.band} />
 
             <div className={styles.cards}>

@@ -130,6 +130,7 @@
     color: var(--muted);
     line-height: 1.9;
     margin-top: 2px;
+    
 }
 .org {
     display: inline-flex;

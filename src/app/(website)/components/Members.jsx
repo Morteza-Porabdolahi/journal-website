@@ -61,8 +61,8 @@ export default async function Members() {
     return (
         <section id="fm" className={styles.fm} aria-label="اعضای ویژه نشریه">
             <SectionHead
-                title="اعضای ویژه"
-                subtitle="کسانی که پرانتل را می‌سازند"
+                title="اعــضای نــشریه"
+
                 className={styles.sh}
             />
 

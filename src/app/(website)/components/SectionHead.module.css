@@ -20,7 +20,7 @@
 .sh h2 {
     margin: 0;
     font-size: 1.7rem;
-    color: #14264a;
+    color: #151c2c;
     line-height: 1.5;
     font-weight: 900;
 }
@@ -36,4 +36,9 @@
         align-items: flex-start;
         gap: 4px;
     }
+    .sh h2 {
+    font-size: 1.3rem;
+
+    font-weight: 1100;
+}
 }

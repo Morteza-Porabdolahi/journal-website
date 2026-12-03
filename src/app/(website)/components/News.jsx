@@ -100,35 +100,32 @@ export default function News({ news, next_event }) {
             className={styles.news}
             aria-label="اخبار و رویدادها"
         >
-            <SectionHead title="اخبار و رویدادها" className={styles.sh}>
-                {/* <Link className={styles.all} href="#all-news">
-                    مشاهده همه
-                </Link> */}
+            <SectionHead title="اخـــبار و رویــدادهـا" className={styles.sh}>
+
             </SectionHead>
 
-            <section className={styles.next}>
-                <div className={styles.bigdate}>
-                    <b>{next_event.day}</b>
-                    <span>{next_event.month}</span>
-                </div>
-                <div className={styles.nextbody}>
-                    <span className={styles.tag}>{next_event.tag}</span>
-                    <h3>{next_event.title}</h3>
-                    <div className={styles.meta}>
-                        <span>
-                            <Clock />
-                            {next_event.time}
-                        </span>
-                        <span>
-                            <Pin />
-                            {next_event.place}
-                        </span>
+            <div className={styles.ticket}>
+                <section className={styles.next}>
+                    <div className={styles.bigdate}>
+                        <b>{next_event.day}</b>
+                        <span>{next_event.month}</span>
                     </div>
-                </div>
-                {/* <span className={styles.cta}>
-                    ثبت‌نام و جزئیات <Arrow />
-                </span> */}
-            </section>
+                    <div className={styles.nextbody}>
+                        <span className={styles.tag}>{next_event.tag}</span>
+                        <h3>{next_event.title}</h3>
+                        <div className={styles.meta}>
+                            <span>
+                                <Clock />
+                                {next_event.time}
+                            </span>
+                            <span>
+                                <Pin />
+                                {next_event.place}
+                            </span>
+                        </div>
+                    </div>
+                </section>
+            </div>
 
             <div className={styles.grid} ref={trackRef}>
                 {news.map((n, i) => (
@@ -139,9 +136,11 @@ export default function News({ news, next_event }) {
                         ref={(el) => (cardRefs.current[i] = el)}
                     >
                         <div className={styles.thumb}>
-                            <div
+                            <img
                                 className={styles.ph}
-                                style={{ backgroundImage: `url("${n.img}")` }}
+                                src={n.img}
+                                alt={n.title}
+                                loading="lazy"
                             />
                             <span className={styles.tag}>{n.cat}</span>
                             <div className={styles.cdate}>

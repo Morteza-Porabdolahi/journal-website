@@ -31,7 +31,7 @@
     margin-inline-start: auto;
 }
 .nav a {
-    color: #2b2b2b;
+    color: #151c2c;
     text-decoration: none;
     font-size: 14.5px;
     font-weight: 500;
@@ -80,9 +80,9 @@
         width: 42px;
         height: 42px;
         padding: 0;
-        border: 1px solid #e3e6ee;
+        border: 1px solid #ffba3b;
         border-radius: 10px;
-        background: #fff;
+        background: #ffba3b;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
     }
@@ -91,7 +91,7 @@
         width: 18px;
         height: 2px;
         border-radius: 2px;
-        background: #1f2a44;
+        background: #fff;
         transition:
             transform 0.25s,
             opacity 0.2s;
@@ -150,5 +150,59 @@
     .nav,
     .burger span {
         transition: none;
+    }
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.brandText {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    direction: rtl;
+    position: relative;
+    padding-right: 12px;
+    border-right: 2.5px solid #ffba3b;
+}
+
+.brandName {
+    color: #1f3f6e;
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.5;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+}
+
+.brandSubtitle {
+    color: #8a93a5;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+    .brand {
+        gap:7px;
+    }
+
+    .brandText {
+        gap: 3px;
+        padding-right: 9px;
+    }
+
+    .brandName {
+        font-size: 14px;
+    }
+
+    .brandSubtitle {
+        font-size: 9px;
     }
 }

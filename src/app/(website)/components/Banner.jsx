@@ -82,14 +82,14 @@ export default function Banner() {
                 </span>
 
                 <h1>
-                    <span className={styles.w}>پرانتل،</span>{' '}
-                    <span className={styles.g}>صدای دانشجویان</span>{' '}
-                    <span className={styles.w}>مهندسی شیمی و نفت</span>
+                    <span className={styles.w}>پــرانــتل،</span>{' '}
+                    <span className={styles.g}>صــدای دانـشجـــویـان</span>{' '}
+                    <span className={styles.w}>مـهنـدسـی شـیمی و نفـت</span>
                 </h1>
 
                 <p>
-                    مقاله‌ها، گزارش‌ها و دستاوردهای دانشکده مهندسی شیمی و نفت را
-                    در یک‌جا بخوانید و دانلود کنید.
+                    مـقاله‌هـا، گـزارش‌هـا و دستاوردهای دانشکده مهندسی شـیمی و نفـت را
+                    در یـک‌جا بـخوانید و دانـلود کنـید.
                 </p>
 
                 <div className={styles.actions}>

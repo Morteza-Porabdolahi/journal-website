@@ -125,10 +125,10 @@
 }
 
 .content p {
-    width: 400px;
+    width: 450px;
     max-width: 34em;
     font-size: clamp(13px, 1.35vw, 22px);
-    line-height: 1.95;
+    line-height: 1.85;
     font-weight: 400;
     color: #b9c6ee;
     margin-bottom: clamp(16px, 2vw, 32px);

@@ -40,15 +40,25 @@ export default function Header() {
             className={`${styles.siteHeader} ${open ? styles.open : ''}`}
         >
             <div className={styles.hbar}>
-                <Link href="/" aria-label="صفحه اصلی">
-                    <Image
-                        alt="Association Logo"
-                        className={styles.association_img}
-                        src="/images/association_logo.png"
-                        width={85}
-                        height={85}
-                    />
-                </Link>
+<div className={styles.brand}>
+    <Link href="/" aria-label="صفحه اصلی">
+        <Image
+            alt="Association Logo"
+            className={styles.association_img}
+            src="/images/association_logo.png"
+            width={75}
+            height={75}
+        />
+    </Link>
+
+    <div className={styles.brandText}>
+        <span className={styles.brandName}>
+            پــرانـتـل  
+        </span>
+        <span className={styles.brandSubtitle}>
+نشریه دانشجویی دانشگاه تبریز        </span>
+    </div>
+</div>
 
                 <nav
                     className={styles.nav}

@@ -22,7 +22,7 @@ const Chevron = () => (
 export default function About() {
     return (
         <section id="about" className={styles.mag}>
-            <SectionHead title="معرفی نشریه" />
+            <SectionHead title="مــعرفـی نــشریــه" />
 
             <div className={styles.mgGrid}>
                 <div className={styles.mgVisual}>
@@ -96,6 +96,11 @@ export default function About() {
                     </div>
                 </div>
             </div>
+            <SectionHead
+    title="مــجـلات نــشریــه"
+    className={styles.customSectionHead}
+/>
         </section>
+        
     );
 }
