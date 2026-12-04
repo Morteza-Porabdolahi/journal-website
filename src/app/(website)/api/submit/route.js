@@ -54,7 +54,7 @@ export async function POST(request) {
 
     try {
         const { _, error } = await resend.emails.send({
-            from: `"Prandtl Journal" <${process.env.SMTP_USER}>`,
+            from: 'prandtljournal.ir',
             to: process.env.MAIL_TO,
             replyTo: email,
             subject: `مقاله جدید: ${title}`,
