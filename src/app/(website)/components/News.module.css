@@ -241,14 +241,13 @@
         border-color 0.3s;
 }
 .thumb {
+    height: 15rem;
     position: relative;
     overflow: hidden;
     background: var(--ndots), linear-gradient(135deg, var(--blue), #0b2a6f);
 }
 .ph {
     display: block;
-    width: 100%;
-    height: auto;
     aspect-ratio: auto var(--poster-ratio);
     transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
