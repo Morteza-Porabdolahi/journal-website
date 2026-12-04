@@ -133,7 +133,7 @@ export async function POST(request) {
         });
 
         if (error) {
-            console.error('mail error:', err);
+            console.error('mail error:', error);
             return bad('ارسال ایمیل انجام نشد', 500);
         }
     } catch (err) {
