@@ -2,6 +2,7 @@ import { Vazirmatn } from 'next/font/google';
 import './globals.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import QuizLink from './components/QuizLink';
 
 const vazir = Vazirmatn({
     subsets: ['arabic', 'latin'],
@@ -64,6 +65,7 @@ export default function RootLayout({ children }) {
                 <Header />
                 {children}
                 <Footer />
+                <QuizLink />
             </body>
         </html>
     );
