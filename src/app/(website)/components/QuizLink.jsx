@@ -4,7 +4,7 @@ import Link from 'next/link';
 export default function QuizLink() {
     return (
         <Link
-            href="https://customgform.com/form/cmx98rywk003n01l9enlvqjsl"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSclrmszvRkl8hnSN5TcsVFPySKy8PlcObpstsxgL_XJAdd5Xw/viewform?usp=dialog"
             target="_blank"
             rel="noopener noreferrer"
             className={styles.link}
