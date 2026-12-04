@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import styles from './Download.module.css';
-import SectionHead from './SectionHead';
 
 import { getIssues } from '@/src/db/queries';
 
@@ -20,6 +19,7 @@ export default async function Download() {
                         <div className={styles.inner}>
                             <Image
                                 src={issue.cover}
+                                loading="lazy"
                                 alt={issue.title}
                                 fill
                                 sizes="(max-width: 820px) 45vw, 20vw"

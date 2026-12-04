@@ -60,11 +60,7 @@ export default async function Members() {
 
     return (
         <section id="fm" className={styles.fm} aria-label="اعضای ویژه نشریه">
-            <SectionHead
-                title="اعــضای نــشریه"
-
-                className={styles.sh}
-            />
+            <SectionHead title="اعــضای نــشریه" className={styles.sh} />
 
             <div className={styles.grid}>
                 {members.map((m) => {
@@ -76,6 +72,7 @@ export default async function Members() {
                                     <Image
                                         src={m.photo}
                                         alt={m.name}
+                                        loading="lazy"
                                         fill
                                         sizes="(max-width: 820px) 45vw, 22vw"
                                         style={{ objectFit: 'cover' }}

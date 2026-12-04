@@ -58,6 +58,7 @@ export default function About() {
                             alt="دانشکده مهندسی شیمی و نفت دانشگاه تبریز"
                             fill
                             sizes="(max-width: 820px) 90vw, 45vw"
+                            loading="lazy"
                             style={{ objectFit: 'cover' }}
                         />
                     </div>

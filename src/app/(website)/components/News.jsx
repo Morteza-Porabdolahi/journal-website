@@ -5,6 +5,8 @@ import Link from 'next/link';
 import SectionHead from './SectionHead';
 import styles from './News.module.css';
 
+import Image from 'next/image';
+
 const Arrow = () => (
     <svg
         viewBox="0 0 14 14"
@@ -137,11 +139,14 @@ export default function News({ news, next_event }) {
                         ref={(el) => (cardRefs.current[i] = el)}
                     >
                         <div className={styles.thumb}>
-                            <img
+                            <Image
                                 className={styles.ph}
                                 src={n.img}
                                 alt={n.title}
                                 loading="lazy"
+                                fill
+                                sizes="(max-width: 820px) 90vw, 45vw"
+                                style={{ objectFit: 'cover' }}
                             />
                             <span className={styles.tag}>{n.cat}</span>
                             <div className={styles.cdate}>

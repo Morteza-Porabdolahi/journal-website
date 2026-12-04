@@ -4,8 +4,11 @@ const nextConfig = {
     images: {
         remotePatterns: [
             new URL('https://3iswh1q5zc.ufs.sh/**'),
-            { protocol: 'https', hostname: '**.supabase.co' },
-            { protocol: 'https', hostname: '3iswh1q5zc.ufs.sh' },
+            {
+                protocol: 'https',
+                hostname: 'xbkvjqcctgcqjcvehzuq.supabase.co',
+                pathname: '/storage/v1/object/public/journal-media/**',
+            },
         ],
     },
 };
