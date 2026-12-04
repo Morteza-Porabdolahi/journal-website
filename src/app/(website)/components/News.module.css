@@ -4,7 +4,7 @@
     --gold: #ffba3b;
     --muted: #5a6479;
     --line: #e3e7f0;
-    --poster-ratio: 4 / 5; 
+    --poster-ratio: 4 / 5;
     --ndots: radial-gradient(rgba(255, 255, 255, 0.2) 1.2px, transparent 1.7px)
         0 0 / 16px 16px;
     width: 90%;
@@ -64,10 +64,7 @@
     overflow: hidden;
     border-radius: 24px;
     color: #fff;
-    background:
-
-        var(--ndots),
-        linear-gradient(120deg, #1f3f6e, var(--blue));
+    background: var(--ndots), linear-gradient(120deg, #1f3f6e, var(--blue));
     -webkit-mask:
         radial-gradient(
                 circle var(--notch) at calc(100% - var(--stub)) 0,
@@ -117,9 +114,7 @@
     padding: 18px 10px;
     color: #fff;
     line-height: 1.1;
-    background:
-
-        linear-gradient(160deg, #ffba3b);
+    background: linear-gradient(160deg, #ffba3b);
 }
 .bigdate::after {
     content: '';
@@ -385,8 +380,6 @@
 }
 
 @media (max-width: 640px) {
-
-
     .ticket {
         --stub-h: 66px;
         --notch: 13px;

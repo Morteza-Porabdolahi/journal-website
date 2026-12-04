@@ -97,10 +97,9 @@ export default function About() {
                 </div>
             </div>
             <SectionHead
-    title="مــجـلات نــشریــه"
-    className={styles.customSectionHead}
-/>
+                title="مــجـلات نــشریــه"
+                className={styles.customSectionHead}
+            />
         </section>
-        
     );
 }

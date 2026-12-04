@@ -20,7 +20,7 @@
     height: 41.87%;
     background: var(--y);
     border-radius: 107px 33px 107px 33px;
-     box-shadow: 0 6px 20px rgba(11, 42, 111, 0.25);
+    box-shadow: 0 6px 20px rgba(11, 42, 111, 0.25);
 }
 .band::before {
     content: '';
@@ -45,7 +45,6 @@
         rgba(0, 0, 0, 0.6) 45%,
         transparent 80%
     );
-    
 }
 
 .cards {
@@ -215,14 +214,13 @@
         opacity: 0.3;
     }
     .btn {
-    width: 40.7%;
-    height: max(40px, calc(99 * var(--u)));
-    gap: 0.5em;
-    font-size: max(12px, calc(33 * var(--u)));
-    font-weight: 500;
-    line-height: 1;
-}
-
+        width: 40.7%;
+        height: max(40px, calc(99 * var(--u)));
+        gap: 0.5em;
+        font-size: max(12px, calc(33 * var(--u)));
+        font-weight: 500;
+        line-height: 1;
+    }
 }
 
 @media (max-width: 500px) {

@@ -100,9 +100,10 @@ export default function News({ news, next_event }) {
             className={styles.news}
             aria-label="اخبار و رویدادها"
         >
-            <SectionHead title="اخـــبار و رویــدادهـا" className={styles.sh}>
-
-            </SectionHead>
+            <SectionHead
+                title="اخـــبار و رویــدادهـا"
+                className={styles.sh}
+            ></SectionHead>
 
             <div className={styles.ticket}>
                 <section className={styles.next}>

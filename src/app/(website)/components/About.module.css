@@ -162,23 +162,21 @@
     }
 }
 @media (max-width: 760px) {
-.mgText p {
-    font-size: 1.3em;
-    line-height: 1.85;
-}  
-  .mgPat {
-    display: none;
-}
-.mgGrid {
-
-    gap: 6.5cqw;
-
-}
-.mgBtn {
-    gap: 1.3em;
-    padding: 0 1.2em 0 0.8em;
-    font-size: 1.25em;
-}
+    .mgText p {
+        font-size: 1.3em;
+        line-height: 1.85;
+    }
+    .mgPat {
+        display: none;
+    }
+    .mgGrid {
+        gap: 6.5cqw;
+    }
+    .mgBtn {
+        gap: 1.3em;
+        padding: 0 1.2em 0 0.8em;
+        font-size: 1.25em;
+    }
 }
 .customSectionHead {
     margin-top: 80px;

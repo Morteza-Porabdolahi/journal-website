@@ -103,10 +103,7 @@ export default function SubmitArticle() {
 
     return (
         <section id="submit" className={styles.submit} aria-label="ارسال مقاله">
-            <SectionHead
-                title="ارســال مــقاله"
-                className={styles.sh}
-            />
+            <SectionHead title="ارســال مــقاله" className={styles.sh} />
 
             <div className={styles.grid}>
                 <aside className={styles.info}>

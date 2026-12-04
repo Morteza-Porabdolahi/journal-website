@@ -12,7 +12,6 @@ export default async function Download() {
             className={styles.download}
             aria-label="دانلود شماره‌ها"
         >
-
             <div className={styles.band} />
 
             <div className={styles.cards}>
