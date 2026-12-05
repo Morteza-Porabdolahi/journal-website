@@ -46,8 +46,8 @@ export default function Header() {
                             alt="Association Logo"
                             className={styles.association_img}
                             src="/images/association_logo.png"
-                            width={75}
-                            height={75}
+                            width={100}
+                            height={100}
                         />
                     </Link>
 

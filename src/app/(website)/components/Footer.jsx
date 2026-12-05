@@ -119,8 +119,8 @@ export default function Footer() {
                     <div className={styles.brand}>
                         <Image
                             className={styles.logo}
-                            width={85}
-                            height={85}
+                            width={135}
+                            height={100}
                             src="/images/association_logo.png"
                             alt="Association logo"
                         />

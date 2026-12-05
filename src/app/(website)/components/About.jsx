@@ -26,32 +26,6 @@ export default function About() {
 
             <div className={styles.mgGrid}>
                 <div className={styles.mgVisual}>
-                    <div
-                        className={`${styles.mgPat} ${styles.mgPatBr}`}
-                        aria-hidden="true"
-                    >
-                        <Image
-                            src="/images/pattern.png"
-                            alt=""
-                            fill
-                            sizes="(max-width: 820px) 70vw, 30vw"
-                            style={{ objectFit: 'contain' }}
-                        />
-                    </div>
-
-                    <div className={styles.mgTop}>
-                        <div className={styles.mgBar} />
-                        <div className={styles.mgChip}>
-                            <Image
-                                src="/images/chip.png"
-                                alt=""
-                                fill
-                                sizes="10vw"
-                                style={{ objectFit: 'cover' }}
-                            />
-                        </div>
-                    </div>
-
                     <div className={styles.mgHero}>
                         <Image
                             src="/images/faculty.jpg"
