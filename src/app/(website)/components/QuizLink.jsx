@@ -2,9 +2,9 @@ import styles from './QuizLink.module.css';
 import Link from 'next/link';
 
 export default function QuizLink() {
-    return (
+    return 
         <Link
-            href="https://docs.google.com/forms/d/e/1FAIpQLSclrmszvRkl8hnSN5TcsVFPySKy8PlcObpstsxgL_XJAdd5Xw/viewform?usp=dialog"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfVm-IIRFKXaVdg4gRKDR3urps02SjA9ntTeMo64ar0vNct1w/viewform?usp=dialog"
             target="_blank"
             rel="noopener noreferrer"
             className={styles.link}
