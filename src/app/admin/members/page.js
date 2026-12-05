@@ -42,7 +42,6 @@ export default async function AdminMembersPage() {
                             <input
                                 name="sortOrder"
                                 type="number"
-                                min={1}
                                 defaultValue="0"
                                 className={styles.input}
                             />
