@@ -1,43 +1,146 @@
-.link {
+.quizLink {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 999;
+    bottom: 15px;
+    right: 15px;
+    z-index: 1000;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    background: #0f172a;
-    color: #ffffff;
-    text-decoration: none;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 600;
+    gap: 10px;
+    padding: 10px 20px;
     border-radius: 999px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    text-decoration: none;
+    font-family: 'Vazirmatn', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #104558 0%, #091c32 100%);
+    border: 1.5px solid #f5a623;
+    overflow: hidden;
+    cursor: pointer;
     transition:
-        transform 0.15s ease,
-        background-color 0.15s ease;
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    animation: glowPulse 2.8s ease-in-out infinite;
 }
 
-.link:hover {
-    background: #1e293b;
+/* Sweeping glass shimmer across the button */
+.quizLink::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 224, 150, 0.32) 50%,
+        transparent 100%
+    );
+    transform: skewX(-20deg);
+    animation: shimmer 3.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.quizLink:hover {
     transform: translateY(-2px);
+    border-color: #ffd06b;
+    box-shadow: 0 8px 24px rgba(245, 166, 35, 0.45);
 }
 
-.dot {
-    width: 7px;
-    height: 7px;
+.quizLink:active {
+    transform: translateY(0);
+}
+
+/* Live pulsing radar dot */
+.pulseDot {
+    position: relative;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    background: #14b8a6;
+    background-color: #ffbe3b;
     flex-shrink: 0;
 }
 
-@media (max-width: 480px) {
-    .link {
-        bottom: 16px;
-        right: 16px;
-        padding: 9px 15px;
-        font-size: 0.85rem;
+.pulseDot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid #ffbe3b;
+    animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Small highlight pill */
+.badge {
+    background: linear-gradient(135deg, #f5a623, #e67e22);
+    color: #081526;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    line-height: 1.4;
+}
+
+.label {
+    letter-spacing: -0.01em;
+}
+
+/* Arrow nudges left (forward in RTL) on hover */
+.arrow {
+    color: #ffcf6b;
+    font-size: 1.05rem;
+    padding-top: 7px;
+    transition: transform 0.25s ease;
+}
+
+.quizLink:hover .arrow {
+    transform: translateX(-4px);
+}
+
+/* Keyframes */
+@keyframes shimmer {
+    0% {
+        left: -120%;
+    }
+    35%,
+    100% {
+        left: 160%;
     }
 }
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(0.7);
+        opacity: 0.9;
+    }
+    70%,
+    100% {
+        transform: scale(2.1);
+        opacity: 0;
+    }
+}
+
+@keyframes glowPulse {
+    0%,
+    100% {
+        box-shadow:
+            0 0 10px rgba(245, 166, 35, 0.25),
+            0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        box-shadow:
+            0 0 22px rgba(245, 166, 35, 0.55),
+            0 4px 16px rgba(16, 168, 168, 0.25);
+    }
+}
+
+/* Respect users who disable motion */
+/* @media (prefers-reduced-motion: reduce) {
+    .quizLink,
+    .quizLink::before,
+    .pulseDot::after {
+        animation: none;
+    }
+} */

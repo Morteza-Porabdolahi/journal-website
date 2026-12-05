@@ -294,19 +294,19 @@
     font-weight: 800;
     color: var(--navy);
     line-height: 1.8;
-    display: -webkit-box;
+    /* display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    overflow: hidden;
+    overflow: hidden; */
 }
 .body p {
     font-size: 0.88rem;
     color: var(--muted);
     margin: 4px 0 14px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
+    /* display: -webkit-box; */
+    /* -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    overflow: hidden;
+    overflow: hidden; */
 }
 .foot {
     margin-top: auto;
@@ -331,7 +331,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-.go {
+/* .go {
     display: grid;
     place-items: center;
     width: 30px;
@@ -347,7 +347,7 @@
 .go svg {
     width: 12px;
     height: 12px;
-}
+} */
 
 @media (hover: hover) {
     .next:hover .cta {
@@ -362,10 +362,10 @@
     .card:hover .ph {
         transform: scale(1.07);
     }
-    .card:hover .go {
+    /* .card:hover .go {
         background: var(--gold);
         color: #14213d;
-    }
+    } */
 }
 
 .ctrl {

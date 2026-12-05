@@ -162,9 +162,6 @@ export default function News({ news, next_event }) {
                                     <Pin />
                                     <b>{n.place}</b>
                                 </span>
-                                <span className={styles.go}>
-                                    <Arrow />
-                                </span>
                             </div>
                         </div>
                     </Link>
