@@ -119,10 +119,20 @@
     padding-bottom: 44px;
 }
 
-.logo {
-    display: block;
+.logos {
+    display: flex;
     margin-bottom: 16px;
+    align-items: center;
+
+    img {
+        object-fit: cover;
+    }
 }
+
+.gas_logo {
+    filter: drop-shadow(2px 4px 6px #fff);
+}
+
 .badge {
     display: inline-block;
     font-size: 0.78rem;

@@ -41,13 +41,31 @@ export default function Header() {
         >
             <div className={styles.hbar}>
                 <div className={styles.brand}>
-                    <Link href="/" aria-label="صفحه اصلی">
+                    <Link
+                        href="/"
+                        aria-label="صفحه اصلی"
+                        className={styles.brandLink}
+                    >
+                        <Image
+                            alt="Journal Logo"
+                            className={styles.association_img}
+                            src="/images/journal_logo.png"
+                            width={85}
+                            height={85}
+                        />
                         <Image
                             alt="Association Logo"
                             className={styles.association_img}
                             src="/images/association_logo.png"
-                            width={100}
-                            height={100}
+                            width={75}
+                            height={75}
+                        />
+                        <Image
+                            alt="Association Logo"
+                            className={styles.association_img}
+                            src="/images/gas_association_logo.png"
+                            width={75}
+                            height={75}
                         />
                     </Link>
 

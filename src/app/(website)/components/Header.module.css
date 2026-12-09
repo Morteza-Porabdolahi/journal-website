@@ -13,14 +13,14 @@
     position: relative;
     width: 95%;
     margin: 0 auto;
-    height: 76px;
+    height: 80px;
     display: flex;
     gap: 16px;
     align-items: center;
 }
 
 .association_img {
-    object-fit: contain;
+    object-fit: cover;
     display: block;
 }
 
@@ -59,12 +59,13 @@
     display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 920px) {
     .hbar {
         width: 100%;
         padding: 0 16px;
-        height: 64px;
+        height: 70px;
     }
+
     .association_img {
         width: 70px;
         height: 70px;
@@ -159,6 +160,11 @@
     flex-shrink: 0;
 }
 
+.brandLink {
+    display: flex;
+    align-items: center;
+}
+
 .brandText {
     display: flex;
     flex-direction: column;
@@ -204,5 +210,12 @@
 
     .brandSubtitle {
         font-size: 9px;
+    }
+}
+
+@media (max-width: 450px) {
+    .association_img {
+        width: 45px;
+        height: 45px;
     }
 }

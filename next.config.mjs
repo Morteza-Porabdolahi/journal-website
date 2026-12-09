@@ -2,6 +2,7 @@
 const nextConfig = {
     /* config options here */
     images: {
+        unoptimized: process.env.NODE_ENV === 'development',
         remotePatterns: [
             new URL('https://3iswh1q5zc.ufs.sh/**'),
             {

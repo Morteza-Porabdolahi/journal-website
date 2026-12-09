@@ -117,13 +117,27 @@ export default function Footer() {
 
                 <div className={styles.grid}>
                     <div className={styles.brand}>
-                        <Image
-                            className={styles.logo}
-                            width={135}
-                            height={100}
-                            src="/images/association_logo.png"
-                            alt="Association logo"
-                        />
+                        <div className={styles.logos}>
+                            <Image
+                                width={80}
+                                height={80}
+                                src="/images/journal_logo.png"
+                                alt="Association logo"
+                            />
+                            <Image
+                                width={80}
+                                height={80}
+                                src="/images/association_logo.png"
+                                alt="Association logo"
+                            />
+                            <Image
+                                className={styles.gas_logo}
+                                width={80}
+                                height={80}
+                                src="/images/gas_association_logo.png"
+                                alt="Association logo"
+                            />
+                        </div>
                         <span className={styles.badge}>
                             نشریه دانشگاه تبریز
                         </span>
